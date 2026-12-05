@@ -29,11 +29,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const started = Number(clip(f.get('ts'), 20));
   const tooFast = !started || Date.now() - started < 4000;
   const htmlLinks = /<\s*a\s|href\s*=|\[url/i.test(message);
-  const letters = (message.match(/\p{L}/gu) || []).length;
-  const cyrillic = (message.match(/[\u0400-\u04FF]/g) || []).length;
-  const mostlyCyrillic = letters > 20 && cyrillic / letters > 0.3;
   const manyLinks = (message.match(/https?:\/\//gi) || []).length > 2;
-  if (tooFast || htmlLinks || mostlyCyrillic || manyLinks) return json({ ok: true });
+  if (tooFast || htmlLinks || manyLinks) return json({ ok: true });
 
   if (!env.TURNSTILE_SECRET) return json({ error: 'The form is not set up correctly. Please email reachus@cybersentinellab.com.' }, 500);
   {
