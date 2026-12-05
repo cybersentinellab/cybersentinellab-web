@@ -36,7 +36,7 @@ const contactSchema = {
           </select>
         </label>
         <label>How can we help?<textarea name="message" rows="6" required></textarea></label>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label><input type="hidden" name="ts" value="" /></div>
         <label class="chk"><input type="checkbox" name="consent" required /> <span>I agree that Cyber Sentinel Lab may contact me about this enquiry, as described in the <a href="/privacy-policy">privacy policy</a>.</span></label>
         {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
         <button class="btn btn-primary" type="submit">Send message</button>
@@ -102,6 +102,7 @@ const contactSchema = {
 <script>
   const f = document.getElementById('cf') as HTMLFormElement;
   const st = f.querySelector('.status') as HTMLElement;
+  (f.elements.namedItem('ts') as HTMLInputElement).value = String(Date.now());
   const svc = new URLSearchParams(location.search).get('service');
   if (svc) (f.elements.namedItem('service') as HTMLSelectElement).value = svc;
   f.addEventListener('submit', async (e) => {

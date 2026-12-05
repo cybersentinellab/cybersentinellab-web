@@ -25,13 +25,26 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please fill in your name, a valid email and a message.' }, 400);
   if (!f.get('consent')) return json({ error: 'Please accept the privacy notice.' }, 400);
 
-  if (env.TURNSTILE_SECRET) {
+  // Quiet spam filters: pretend success so bots learn nothing.
+  const started = Number(clip(f.get('ts'), 20));
+  const tooFast = !started || Date.now() - started < 4000;
+  const htmlLinks = /<\s*a\s|href\s*=|\[url/i.test(message);
+  const letters = (message.match(/\p{L}/gu) || []).length;
+  const cyrillic = (message.match(/[\u0400-\u04FF]/g) || []).length;
+  const mostlyCyrillic = letters > 20 && cyrillic / letters > 0.3;
+  const manyLinks = (message.match(/https?:\/\//gi) || []).length > 2;
+  if (tooFast || htmlLinks || mostlyCyrillic || manyLinks) return json({ ok: true });
+
+  if (!env.TURNSTILE_SECRET) return json({ error: 'The form is not set up correctly. Please email reachus@cybersentinellab.com.' }, 500);
+  {
     const body = new FormData();
     body.append('secret', env.TURNSTILE_SECRET);
     body.append('response', clip(f.get('cf-turnstile-response'), 2048));
     body.append('remoteip', request.headers.get('CF-Connecting-IP') ?? '');
-    const v = (await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body })).json()) as { success: boolean };
-    if (!v.success) return json({ error: 'Spam check failed. Please refresh the page and try again.' }, 400);
+    const v = (await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body })).json()) as { success: boolean; hostname?: string };
+    const host = v.hostname || '';
+    const okHost = host === 'cybersentinellab.com' || host === 'www.cybersentinellab.com' || host.endsWith('.pages.dev');
+    if (!v.success || !okHost) return json({ error: 'Spam check failed. Please refresh the page and try again.' }, 400);
   }
 
   // Microsoft Graph app-only token
