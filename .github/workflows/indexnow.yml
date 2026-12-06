@@ -1,0 +1,23 @@
+# After each website update, tell IndexNow search engines (Bing, Yandex, Seznam, Naver…) about all sitemap pages.
+# Key file: public/1fefcba70ed0ee3014c2744d95e94b48.txt (must stay on the site).
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'public/**', 'astro.config.mjs']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Cloudflare Pages to publish
+        run: sleep 240
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          set -e
+          KEY=1fefcba70ed0ee3014c2744d95e94b48
+          curl -fsS https://cybersentinellab.com/$KEY.txt | grep -q $KEY
+          URLS=$(for s in $(curl -fsS https://cybersentinellab.com/sitemap-index.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//'); do curl -fsS "$s" | grep -o '<loc>[^<]*' | sed 's/<loc>//'; done | jq -R . | jq -s -c .)
+          echo "Submitting $(echo "$URLS" | jq length) URLs"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"cybersentinellab.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://cybersentinellab.com/$KEY.txt\",\"urlList\":$URLS}"
