@@ -64,6 +64,16 @@ const isPreview = Astro.site?.hostname !== 'cybersentinellab.com'; // keep previ
     <link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    <!-- Google Analytics 4 (G-G7W5CKC700): visits + lead events (form, WhatsApp, phone, email clicks) for Website insights -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-G7W5CKC700"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-G7W5CKC700');
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href') || '';
+        var ev = /wa\.me|whatsapp\.com/.test(h) ? 'whatsapp_click' : h.indexOf('tel:') === 0 ? 'phone_click' : h.indexOf('mailto:') === 0 ? 'email_click' : '';
+        if (ev) gtag('event', ev, { link_url: h, page_path: location.pathname });
+      });
+    </script>
     <slot name="head" />
   </head>
   <body>
