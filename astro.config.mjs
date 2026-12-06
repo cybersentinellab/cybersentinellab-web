@@ -7,6 +7,6 @@ export default defineConfig({
   // Live domain. Test branches (v1, v2) keep their own preview addresses.
   site: process.env.SITE_URL || 'https://cybersentinellab.com',
   trailingSlash: 'never',
-  build: { format: 'directory' },
+  build: { format: 'file' },
   integrations: [react(), mdx(), sitemap({ filter: (p) => !p.includes('/admin') })],
 });
