@@ -11,7 +11,7 @@ Cyber Sentinel Lab L.L.C-FZ ("Cyber Sentinel Lab", "we", "us") respects your pri
 
 Cyber Sentinel Lab L.L.C-FZ, Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates. Contact: [reachus@cybersentinellab.com](mailto:reachus@cybersentinellab.com).
 
-Our Denmark office: Vestergade 46, 9400 Nørresundby, Denmark. Contact: [info@cybersentinel.dk](mailto:info@cybersentinel.dk).
+Our Denmark office: Solas ApS, Vestergade 46, 9400 Nørresundby, Denmark. Contact: [info@cybersentinel.dk](mailto:info@cybersentinel.dk).
 
 ## What we collect
 
