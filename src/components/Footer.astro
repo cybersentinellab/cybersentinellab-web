@@ -49,12 +49,13 @@ const year = new Date().getFullYear();
     </div>
     <div class="bottom">
       <p>© {year} {site.legalName}. All rights reserved.</p>
-      <p class="legal"><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of use</a></p>
+      <p class="legal"><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of use</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></p>
     </div>
   </div>
 </footer>
 
 <style>
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: inherit; }
   .ftr { background: var(--surface); border-top: 1px solid var(--line); padding: 0 0 32px; }
   .urgent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 40px 0; border-bottom: 1px solid var(--line); }
   .u-t { font-stretch: 125%; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.1; }
@@ -74,7 +75,7 @@ const year = new Date().getFullYear();
   .offices a { font-size: 0.88rem; }
   .bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
   .legal { display: flex; gap: 24px; }
-  .legal a:hover { color: var(--ink); }
+  .legal a:hover, .legal .linkbtn:hover { color: var(--ink); }
   @media (max-width: 1040px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 600px) { .top { grid-template-columns: 1fr; } }
 </style>

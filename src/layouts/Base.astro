@@ -67,7 +67,11 @@ const isPreview = Astro.site?.hostname !== 'cybersentinellab.com'; // keep previ
     <!-- Google Analytics 4 (G-G7W5CKC700): visits + lead events (form, WhatsApp, phone, email clicks) for Website insights -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-G7W5CKC700"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-G7W5CKC700');
+      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+      // Consent Mode v2: no analytics cookies until the visitor accepts in the cookie banner (choice kept in localStorage 'csl-consent')
+      var cslC = null; try { cslC = localStorage.getItem('csl-consent'); } catch (e) {}
+      gtag('consent', 'default', { analytics_storage: cslC === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', 'G-G7W5CKC700');
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href') || '';
         var ev = /wa\.me|whatsapp\.com/.test(h) ? 'whatsapp_click' : h.indexOf('tel:') === 0 ? 'phone_click' : h.indexOf('mailto:') === 0 ? 'email_click' : '';
@@ -88,6 +92,25 @@ const isPreview = Astro.site?.hostname !== 'cybersentinellab.com'; // keep previ
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     </script>
+    <div id="cookie-banner" class="cookies" role="dialog" aria-label="Cookie choice" hidden>
+      <p>We use Google Analytics cookies to understand how our website is used. They are set only if you accept. <a href="/privacy-policy#cookies">Read more</a></p>
+      <div class="cookies-b"><button type="button" class="btn btn-ghost" data-consent="denied">Reject</button><button type="button" class="btn btn-primary" data-consent="granted">Accept</button></div>
+    </div>
+    <script is:inline>
+      (function () {
+        var box = document.getElementById('cookie-banner'), saved = null;
+        try { saved = localStorage.getItem('csl-consent'); } catch (e) {}
+        if (!saved) box.hidden = false;
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('[data-consent],[data-cookie-settings]'); if (!b) return;
+          if (b.hasAttribute('data-cookie-settings')) { box.hidden = false; return; }
+          var v = b.getAttribute('data-consent');
+          try { localStorage.setItem('csl-consent', v); } catch (e) {}
+          if (window.gtag) gtag('consent', 'update', { analytics_storage: v });
+          box.hidden = true;
+        });
+      })();
+    </script>
     {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
   </body>
 </html>
@@ -95,4 +118,8 @@ const isPreview = Astro.site?.hostname !== 'cybersentinellab.com'; // keep previ
 <style>
   .wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.55); transition: transform 0.2s; }
   .wa:hover { transform: scale(1.06); }
+  .cookies { position: fixed; left: 20px; right: 96px; bottom: 20px; z-index: 50; max-width: 640px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 18px 40px -16px rgba(19, 34, 26, 0.35); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .cookies[hidden] { display: none; }
+  .cookies p { margin: 0; flex: 1 1 280px; font-size: 0.92rem; }
+  .cookies-b { display: flex; gap: 10px; }
 </style>
