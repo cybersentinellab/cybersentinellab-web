@@ -1,0 +1,35 @@
+---
+import KordanaMark from './KordanaMark.astro';
+---
+<section class="section tight" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="shead split">
+      <h2 id="prod-h" class="h2">Our products</h2>
+      <p class="lead">Platforms built by Cyber Sentinel Lab, with security from day one.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <p class="top"><KordanaMark size={34} /> CRM and accounting</p>
+        <h3 class="h3">Meet Kordana</h3>
+        <p>Our own platform for CRM, sales, purchasing and accounting, built secure from day one for UAE businesses. One place for the whole chain, from first enquiry to the ledger.</p>
+        <ul><li>Quote to cash in one flow</li><li>UAE VAT and multi-currency</li><li>Audit trail and role-based access</li></ul>
+        <a class="lnk" href="/kordana">Explore Kordana →</a>
+      </article>
+      <article class="card">
+        <p class="top"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0F2A3F"/><path d="M5 25h11l3-7 6 14 4-10 2 3h12" fill="none" stroke="#3CC6B8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg> Health records · Family preview</p>
+        <h3 class="h3">Meet HealthAtlas</h3>
+        <p>Your whole health story, in one place. Lab reports, readings and CPAP nights, kept private and encrypted on your own device, and charted over the years.</p>
+        <ul><li>Reads your lab reports</li><li>Trends across the years</li><li>Share with your doctor, only when you choose</li></ul>
+        <a class="lnk" href="/healthatlas">Explore HealthAtlas →</a>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .top { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+  .card p:not(.top) { color: var(--ink-2); }
+  ul { padding-left: 1.2em; }
+  li::marker { color: var(--green); }
+  .lnk { margin-top: auto; font-weight: 600; }
+</style>

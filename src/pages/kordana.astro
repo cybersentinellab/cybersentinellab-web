@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import KordanaMark from '../components/KordanaMark.astro';
+
+const features = [
+  ['CRM and deals pipeline', 'Pipelines and stages per company, contacts and companies, owners, reminders for open deals.'],
+  ['Quote to cash', 'Quote → sales order → delivery note → invoice, signatures on invoices and delivery notes, credit notes, customer request form, online quote page.'],
+  ['Purchasing', 'Vendor RFQs with online replies, purchase orders, bills, expenses with receipt scanning.'],
+  ['Accounting', 'Double-entry ledger, multi-currency, UAE VAT returns, bank statement import and matching, statements of account (full and pending), ageing, profit and loss, project profit.'],
+  ['People and commissions', 'Commissions and pay run.'],
+  ['Dashboards', 'Sales, pipeline, money in and out, profit, website insights.'],
+  ['AI that saves typing', 'Reads supplier invoices and receipts, finds documents across OneDrive and Microsoft 365 mail, builds master data from files you already have.'],
+  ['Several companies, one platform', 'Each company is its own portal with its own database, users and branding, and can run its own modules (examples: mortgage cases and bank forms; bunker stems with Sales and Purchase Confirmations).'],
+];
+const security = [
+  ['Verified sign-in', 'Sign-in through Cloudflare Access with Microsoft 365 or an email code, and the app verifies the token again itself.'],
+  ['Roles per company', 'Admin, sales, purchases, accountant, auditor. Sales and purchasing staff see their own and their team’s records.'],
+  ['Tamper-evident audit trail', 'Every change is recorded and chained, and cannot be edited or deleted.'],
+  ['Locked books', 'Locked periods and posted entries cannot be altered; corrections are reversing entries.'],
+  ['Isolated companies', 'Each company’s data is isolated; automated tests try to cross the boundary on every release.'],
+  ['Protected files and code', 'Private file storage, encrypted off-site backups, secret scanning and dependency checks on every change.'],
+];
+const roadmap = ['UAE e-invoicing connection', 'Recurring invoices and contracts (AMC, subscriptions)', 'Serial numbers and warranty', 'Arabic / RTL and bilingual invoices', 'Customer portal (accept quotes, pay invoices)', 'Projects and timesheets', 'Inventory', 'HR and payroll (WPS)', 'Service desk', 'Mobile app', 'Public API', 'Import from Zoho Books, QuickBooks, Xero and Tally'];
+const audience = [
+  ['Trading and distribution', 'Including bunker and lubricants trading: stems, confirmations, deal-to-invoice.'],
+  ['IT resellers and integrators', 'Quotes, RFQs, projects and renewals.'],
+  ['Service firms', 'Such as mortgage consultancies, with cases and bank forms.'],
+  ['Company groups', 'Several companies that need separate books under one roof.'],
+];
+const how = [
+  'We set Kordana up around your process: pipelines, document layouts, branding, your users and roles.',
+  'Pricing is tailored to your group, with licence cost kept to a minimum, and grows only as your companies grow.',
+  'Your requests shape the product; we ship improvements continuously.',
+];
+const faqs = [
+  { q: 'Is my data separate from other customers’?', a: 'Yes. Each company has its own portal and database.' },
+  { q: 'Do we need to change our email?', a: 'No. Kordana works with Microsoft 365 sign-in.' },
+  { q: 'Can we try it?', a: 'Yes, a guided demo with sample data, by invitation.' },
+  { q: 'Does it replace our accountant?', a: 'It is accounting software for your finance team; your auditors get a read-only auditor role.' },
+  { q: 'Does it support UAE VAT?', a: 'Yes, VAT returns and tax invoices are included.' },
+];
+const flow = ['Deal', 'Quote', 'Sales order', 'Delivery note', 'Invoice', 'Ledger'];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Kordana: CRM and accounting for UAE businesses" description="Kordana connects your CRM, sales, purchases and accounting in one secure platform built for UAE businesses: quotes to invoices, UAE VAT, multi-company, full audit trail." crumbs={[{ name: 'Kordana', href: '/kordana' }]} schema={schema}>
+  <header class="phero">
+    <div class="wrap hg">
+      <div>
+        <p class="kicker">Kordana by Cyber Sentinel Lab</p>
+        <p class="name"><KordanaMark /> Kordana</p>
+        <h1 class="h1">Every part of your business, in sync.</h1>
+        <p class="lead">One secure platform for your pipeline, quotes, purchases and books. Built in the UAE, for how UAE companies actually work: VAT, AED and foreign currency, bank statements, and several companies under one group.</p>
+        <div class="acts"><a class="btn btn-primary" href="/contact">Request a demo</a><a class="btn btn-ghost" href="#included">See what’s included</a></div>
+      </div>
+      <figure>
+        <div class="card" aria-hidden="true">
+          <ol role="list" class="flow">{flow.map((f) => <li>{f}</li>)}</ol>
+          <div class="stats"><div><b>AED 184k</b>open pipeline</div><div><b>AED 62k</b>money due in</div><div><b>18%</b>profit</div></div>
+        </div>
+        <figcaption>Illustration with sample values.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="h2">One chain, no retyping.</h2>
+      <p class="lead">Sales in one tool, quotes in Word, purchases in email, books in another system. Nobody sees the whole picture, and month-end is a rebuild. Kordana puts the whole chain in one place, so a deal becomes a quote, an order, a delivery, an invoice and a ledger entry without retyping.</p>
+    </div>
+  </section>
+
+  <section class="section tight" id="included">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">What you get today</h2></div>
+      <div class="grid g4">{features.map(([t, d]) => <article class="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">Built for control</h2></div>
+      <ul role="list" class="grid g3">{security.map(([t, d]) => <li class="pt"><h3>{t}</h3><p>{d}</p></li>)}</ul>
+      <p class="fine">Security details available on request.</p>
+    </div>
+  </section>
+
+  <section class="section band-white">
+    <div class="wrap two">
+      <h2 class="h2">Built for the UAE</h2>
+      <p class="lead">UAE VAT returns, AED with foreign-currency documents, TRN on contacts, statements and ageing the way UAE finance teams use them, Microsoft 365 friendly. UAE e-invoicing (PINT AE through an accredited service provider) is on the roadmap, planned ahead of the mandatory rollout.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div><h2 class="h2">On the roadmap</h2><p class="muted gap">Planned, not yet available.</p></div>
+      <ul role="list" class="chips">{roadmap.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">Who it is for</h2></div>
+      <div class="grid g4">{audience.map(([t, d]) => <article class="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap two">
+      <h2 class="h2">A partner in your growth</h2>
+      <ul role="list" class="how">{how.map((h) => <li>{h}</li>)}</ul>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Questions and answers" />
+  <CtaBand title="See Kordana with your own process." text="Tell us about your business and we will show you a demo built around it." button="Request a demo" />
+</Base>
+
+<style>
+  .hg { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hg > * { min-width: 0; }
+  .name { display: flex; align-items: center; gap: 12px; margin: 18px 0; font-weight: 700; font-size: 1.5rem; }
+  .hg .h1 { font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-bottom: 24px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .flow li { background: var(--green-wash); color: var(--green-ink); border-radius: var(--r-sm); padding: 6px 12px; font-weight: 600; font-size: 0.9rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stats div { background: var(--paper); border-radius: 8px; padding: 12px; font-size: 0.82rem; }
+  .stats b { display: block; font-size: 1.15rem; }
+  figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 12px; text-align: center; }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 6vw, 80px); align-items: start; }
+  .card h3 { font-size: 1.15rem; line-height: 1.3; margin-bottom: 10px; }
+  .card p { color: var(--ink-2); font-size: 0.98rem; }
+  .dark { background: var(--ink); color: #fff; }
+  .dark .h2 { color: #fff; }
+  .pt { border-top: 2px solid #9fd36b; padding-top: 16px; }
+  .pt p { color: #c3cec6; margin-top: 8px; }
+  .fine { color: #9fb0a5; margin-top: 32px; font-size: 0.9rem; }
+  .gap { margin-top: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li { border: 1px dashed var(--line-2); border-radius: var(--r-sm); padding: 8px 14px; }
+  .how { display: grid; }
+  .how li { border-top: 1px solid var(--line); padding: 18px 0; font-size: 1.1rem; }
+  @media (max-width: 900px) { .hg, .two { grid-template-columns: 1fr; } }
+</style>
