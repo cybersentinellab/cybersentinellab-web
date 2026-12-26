@@ -9,11 +9,11 @@ import KordanaMark from './KordanaMark.astro';
     </div>
     <div class="grid g2">
       <article class="card">
-        <p class="top"><KordanaMark size={34} /> CRM and accounting</p>
-        <h3 class="h3">Meet Kordana</h3>
-        <p>Our own platform for CRM, sales, purchasing and accounting, built secure from day one for UAE businesses. One place for the whole chain, from first enquiry to the ledger.</p>
+        <p class="top"><KordanaMark size={34} /> <span class="erp">ERP</span> CRM, sales and accounting</p>
+        <h3 class="h3">Meet Kordana ERP</h3>
+        <p>Our own ERP platform for CRM, sales, purchasing and accounting, built secure from day one for UAE businesses. One place for the whole chain, from first enquiry to the ledger.</p>
         <ul><li>Quote to cash in one flow</li><li>UAE VAT and multi-currency</li><li>Audit trail and role-based access</li></ul>
-        <a class="lnk" href="/kordana">Explore Kordana →</a>
+        <a class="lnk" href="/kordana">Explore Kordana ERP →</a>
       </article>
       <article class="card">
         <p class="top"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0F2A3F"/><path d="M5 25h11l3-7 6 14 4-10 2 3h12" fill="none" stroke="#3CC6B8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg> Health records · Family preview</p>
@@ -31,5 +31,6 @@ import KordanaMark from './KordanaMark.astro';
   .card p:not(.top) { color: var(--ink-2); }
   ul { padding-left: 1.2em; }
   li::marker { color: var(--green); }
+  .erp { background: var(--green-ink); color: #fff; border-radius: var(--r-sm); padding: 2px 10px; font-weight: 800; letter-spacing: 0.04em; }
   .lnk { margin-top: auto; font-weight: 600; }
 </style>
