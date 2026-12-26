@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+
+const mail = 'mailto:reachus@cybersentinellab.com?subject=HealthAtlas%20early%20access';
+const app = 'https://healthatlas.cybersentinellab.com';
+
+const steps = [
+  ['Add a report.', 'Upload a PDF or a photo. HealthAtlas reads the values, units and each lab’s own printed range, and asks you to check them before saving.'],
+  ['See the trend.', 'Every test becomes a chart across the years, grouped by body system, with your age at each point and the lab’s range shaded behind it.'],
+  ['Share on your terms.', 'Show a doctor your records with an expiring QR code. They see only what you chose, only until it expires.'],
+];
+// [title, text, 24x24 icon path]
+const features = [
+  ['Reads your reports', 'PDFs and photos from UAE hospitals and labs. Picks up each value, unit, flag and the range printed by that lab, plus the doctor, hospital and visit. Re-check older reports any time as the reader improves.', 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8'],
+  ['Each lab’s own range, never changed', 'Ranges are kept exactly as each lab printed them. Where a report prints none, a dotted “typical” band is shown for reference only, never as a High or Low flag.', 'M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2'],
+  ['Trends over the years', 'Diabetes, cholesterol, kidney, liver, blood count, thyroid, vitamins, sleep, CPAP and vitals. A date-range slider, pinned favourites, and your age shown under each year.', 'M3 3v18h18M7 15l4-5 3 3 6-7'],
+  ['Readings with context', 'Blood pressure, pulse, weight (with BMI, body fat, waist), sugar, oxygen and more, each marked as taken at home or at a clinic, with the visiting doctor. Clinic readings show as different markers, so the “white-coat” effect is easy to see.', 'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14.500 12 20 12 20z'],
+  ['CPAP, properly understood', 'Import from OSCAR (ResMed and others). Nightly AHI, events, hours, pressure and leak; the machine identified from your files; and a settings timeline showing what changed and what happened after.', 'M20 14.5A8.500 8.500 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z'],
+  ['Conditions and medicines', 'Current and past, with dose, how often, since when, what for and who prescribed it. Prescriptions and discharge notes can fill these in, split one condition per diagnosis code.', 'M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7'],
+  ['Your doctors and hospitals', 'A tidy directory built from your reports, including where each doctor worked and when.', 'M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2M20 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  ['Share with a doctor', 'An expiring QR code or link. The doctor views; nothing is sent unless you choose to. You see when it was opened, and can stop it at any time.', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v7h-7'],
+  ['On every device', 'Works in any browser and installs on iPhone and Android like an app. Sign in with Face ID, fingerprint or Windows Hello. No passwords.', 'M7 2h10v20H7zM11 18h2'],
+];
+const privacy = [
+  ['Encrypted on your device', 'Reports, values, readings, profile, CPAP nights and share labels are encrypted with AES-256 before they leave your phone or laptop.'],
+  ['No passwords', 'Sign in with passkeys (Face ID, fingerprint, Windows Hello), which can’t be phished or reused.'],
+  ['Your recovery code, your key', 'Only you hold it. Without it nobody, including Cyber Sentinel Lab, can read or recover your records.'],
+  ['Sharing that ends', 'A share’s key travels only in the link you give the doctor; the server never sees it. When a share expires or you stop it, its copy is deleted.'],
+  ['A log nobody can quietly edit', 'Every sign-in, upload, view and share is recorded in a tamper-evident activity log you can verify yourself.'],
+  ['Guarded by default', 'Sign-in limits, strict browser security rules, automated security checks on every code change, and tests that prove one person can never reach another’s data.'],
+  ['Reports read on your device', 'The built-in reader works in your browser. Reading a scanned photo with AI is optional and only happens if you choose it.'],
+];
+const faqs = [
+  { q: 'Is HealthAtlas a medical device or does it diagnose?', a: 'No. It organises and charts your own records for information only. Flags come from the lab’s printed ranges. Always talk to your doctor about results.' },
+  { q: 'Who can see my records?', a: 'Only you, on your signed-in devices, and any doctor you share with until that share expires.' },
+  { q: 'What if I lose my phone?', a: 'Sign in on another device with your passkey or a one-time device link, then unlock with your recovery code.' },
+  { q: 'What if I lose my recovery code?', a: 'Keep it safe. Because your records are encrypted with your own key, it can’t be reset by anyone else.' },
+  { q: 'Which reports can it read?', a: 'PDFs and photos from most UAE labs and hospitals, including multi-page reports and sleep studies. You check every value before it’s saved.' },
+  { q: 'Does it work on iPhone and Android?', a: 'Yes, in the browser, and it can be added to the home screen like an app.' },
+  { q: 'What does it cost?', a: 'Free during the family preview. Pricing will be announced before public launch.' },
+  { q: 'Where is my data stored?', a: 'Encrypted, in the EU during the preview; moving to UAE hosting before public launch.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="HealthAtlas — your whole health story, in one place" description="HealthAtlas keeps your lab reports, readings and CPAP data in one private, encrypted place. It reads your reports, charts every value over time, and lets you show a doctor exactly what they need, only when you choose." crumbs={[{ name: 'HealthAtlas', href: '/healthatlas' }]} schema={schema}>
+  <header class="ha-hero">
+    <div class="wrap hg">
+      <div>
+        <p class="kicker">A Cyber Sentinel Lab product</p>
+        <p class="name">
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0F2A3F"/><g fill="none" stroke="#3CC6B8" stroke-width="1.6"><circle cx="24" cy="24" r="14"/><ellipse cx="24" cy="24" rx="6" ry="14"/></g><path d="M5 25h11l3-7 6 14 4-10 2 3h12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          HealthAtlas
+        </p>
+        <h1 class="h1">Your whole health story, in one place.</h1>
+        <p class="lead">Lab reports, blood pressure, weight, CPAP nights, doctors and medicines, kept private and encrypted on your own device, and charted over the years so you and your doctor can see what’s changing.</p>
+        <div class="acts"><a class="btn teal" href={mail}>Request early access</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+        <p class="status">Family preview (private beta). Public launch planned after moving data hosting to the UAE. Invited already? <a href={app}>Open the app</a></p>
+      </div>
+      <figure>
+        <div class="stage">
+          <div class="laptop" aria-hidden="true">
+            <p class="m-h">Trends · Diabetes</p>
+            <p class="m-l">HbA1c (%)</p>
+            <svg viewBox="0 0 320 110"><rect x="0" y="52" width="320" height="34" fill="#3CC6B8" opacity=".18"/><polyline points="20,30 90,40 160,48 230,63 300,68" fill="none" stroke="#3CC6B8" stroke-width="3"/><g fill="#FAC775"><circle cx="20" cy="30" r="5"/><circle cx="90" cy="40" r="5"/><circle cx="160" cy="48" r="5"/></g><g fill="#3CC6B8"><circle cx="230" cy="63" r="5"/><circle cx="300" cy="68" r="5"/></g></svg>
+            <p class="m-x"><span>2022<br/>44</span><span>2023<br/>45</span><span>2024<br/>46</span><span>2025<br/>47</span><span>2026<br/>48</span></p>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <p class="m-h">Home</p>
+            <div class="stat"><b>24</b>reports</div>
+            <div class="stat"><b class="am">2</b>need attention</div>
+            <div class="stat"><b>118/76</b>blood pressure</div>
+          </div>
+        </div>
+        <figcaption>Illustration with made-up values.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section band-white">
+    <div class="wrap problem">
+      <h2 class="h2">Your health records are scattered.</h2>
+      <p class="lead">PDFs in email, photos of printouts, readings in notebooks, CPAP data on an SD card. Every lab prints different ranges, every hospital uses a different format, and when a doctor asks “how was it last year?”, the answer is buried. HealthAtlas brings it together, reads it for you, and keeps it yours.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">How it works</h2></div>
+      <ol role="list" class="grid g3">{steps.map(([t, d], i) => <li class="card"><span class="num">{i + 1}</span><h3 class="h3">{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">What it does</h2></div>
+      <div class="grid g3">{features.map(([t, d, p]) => <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={p}/></svg><h3 class="h3">{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="shead"><h2 class="h2">Built by a security company, private by design.</h2><p class="lead">HealthAtlas comes from Cyber Sentinel Lab, so security isn’t an add-on. Your records are encrypted on your own device before they’re stored. Our servers keep locked boxes they cannot open.</p></div>
+      <ul role="list" class="grid g3">{privacy.map(([t, d]) => <li class="pt"><h3>{t}</h3><p>{d}</p></li>)}</ul>
+      <p class="fine">During the family preview, encrypted data is hosted in the EU. Before public launch it moves to UAE hosting.</p>
+    </div>
+  </section>
+
+  <section class="section band-white">
+    <div class="wrap problem">
+      <h2 class="h2">What your doctor sees.</h2>
+      <p class="lead">A clean, read-only view of what you chose: values with the lab’s own ranges, charts over time, current medicines and conditions, CPAP summary if you include it, and the original report files. No app or account needed on their side; the link simply expires.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap hg">
+      <div>
+        <h2 class="h2">For anyone on CPAP.</h2>
+        <p class="lead gap">Good tools for understanding CPAP data are rare. HealthAtlas imports OSCAR exports (Daily Summaries, Sessions, Summary), identifies your machine (for example, ResMed AirCurve 11 VAuto) with the evidence shown, spots settings changes, and compares AHI, hours and leak before and after each change.</p>
+        <p class="muted">Information only; settings stay between you and your sleep doctor.</p>
+      </div>
+      <figure>
+        <div class="card cpap">
+          <div class="stats"><div><b>2.1</b>AHI</div><div><b>6.8 h</b>per night</div><div><b>8 L/min</b>leak</div></div>
+          <table><caption>Settings timeline</caption><thead><tr><th scope="col">Change</th><th scope="col">AHI</th><th scope="col">Hours</th><th scope="col">Leak</th></tr></thead>
+            <tbody><tr><th scope="row">Before</th><td>5.4</td><td>5.9</td><td>14</td></tr><tr><th scope="row">After pressure change</th><td>2.1</td><td>6.8</td><td>8</td></tr></tbody></table>
+        </div>
+        <figcaption>Illustration with made-up values.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Questions and answers" />
+
+  <section class="section dark close">
+    <div class="wrap">
+      <h2 class="h2">Bring your health story together.</h2>
+      <p class="lead">HealthAtlas is in a private family preview. Tell us you’re interested and we’ll invite you when it opens.</p>
+      <a class="btn teal inv" href={mail}>Request early access</a>
+      <p class="fine">HealthAtlas provides information only and is not a substitute for professional medical advice.</p>
+      <p class="fine">Powered by Kordana · by Cyber Sentinel Lab LLC FZ · cybersentinellab.com · <a href="mailto:reachus@cybersentinellab.com">reachus@cybersentinellab.com</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ha-hero { background: var(--surface); padding: clamp(130px, 15vw, 180px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .hg { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hg > * { min-width: 0; }
+  .kicker, .num { color: #0b7a72; }
+  .name { display: flex; align-items: center; gap: 12px; margin: 18px 0; font-weight: 700; font-size: 1.5rem; color: #0f2a3f; }
+  .ha-hero .h1 { font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-bottom: 24px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 20px; }
+  .teal { background: #0b7a72; color: #fff; }
+  .teal:hover { background: #0f2a3f; }
+  .teal.inv { background: #3cc6b8; color: #0f2a3f; margin-top: 28px; }
+  .teal.inv:hover { background: #fff; }
+  .status { font-size: 0.92rem; color: var(--muted); max-width: 52ch; }
+  .status a { color: #0b7a72; text-decoration: underline; }
+  figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 12px; text-align: center; }
+  .stage { position: relative; padding-bottom: 34px; }
+  .stage .laptop { margin-right: 25%; }
+  .laptop, .phone { background: #0f2a3f; color: #fff; border: 6px solid #1d2b35; border-radius: 14px; padding: 18px; }
+  .phone { position: absolute; right: 0; bottom: 0; width: 29%; border-radius: 24px; padding: 14px 10px; box-shadow: 0 20px 40px -15px rgba(15, 42, 63, 0.6); }
+  .m-h { font-weight: 700; margin-bottom: 10px; }
+  .m-l { font-size: 0.85rem; color: #3cc6b8; }
+  .m-x { display: flex; justify-content: space-between; font-size: 0.72rem; text-align: center; opacity: 0.75; padding-right: 0; }
+  .stat { background: rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 8px; margin-top: 8px; font-size: 0.72rem; }
+  .stat b, .stats b { display: block; font-size: 1.15rem; }
+  .am { color: #fac775; }
+  .problem { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 6vw, 80px); align-items: start; }
+  .card h3 { margin: 14px 0 10px; }
+  .card p { color: var(--ink-2); }
+  .num { font-size: 2rem; font-weight: 800; }
+  .ic { width: 30px; height: 30px; fill: none; stroke: #0b7a72; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dark { background: #0f2a3f; color: #fff; }
+  .dark .h2, .dark a:not(.btn) { color: #fff; }
+  .dark .lead { color: #c9d8e2; }
+  .pt { border-top: 2px solid #3cc6b8; padding-top: 16px; }
+  .pt p { color: #c9d8e2; margin-top: 8px; }
+  .fine { font-size: 0.88rem; color: #a9bfce; margin-top: 32px; }
+  .close .fine + .fine { margin-top: 10px; }
+  .gap { margin: 24px 0 16px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+  .stats > div { background: var(--paper); border-radius: 8px; padding: 12px; font-size: 0.82rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+  th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 900px) { .hg, .problem { grid-template-columns: 1fr; } }
+</style>
